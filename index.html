@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vánoční básně pro rodinu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (serif pro nadpisy) & Inter (clean sans-serif pro UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#0a1612',
+                            900: '#0f221b',
+                            800: '#163026',
+                            700: '#1f4235',
+                        },
+                        gold: {
+                            200: '#f5e6c4',
+                            300: '#e8d09a',
+                            400: '#d4af63',
+                            500: '#c29947',
+                        },
+                        cream: '#f9f5eb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a1612;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 99, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 90%, rgba(31, 66, 53, 0.45) 0%, transparent 50%);
+            color: #f9f5eb;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Jemné sněžení */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Stylování HTML5 audio přehrávače do tmavého tématu */
+        audio {
+            width: 100%;
+            height: 38px;
+            border-radius: 9999px;
+            outline: none;
+            filter: sepia(20%) saturate(75%) hue-rotate(5deg) invert(88%) contrast(92%);
+            opacity: 0.92;
+        }
+
+        /* Skrytí scrollbar u vodorovného filtru na mobilu */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Elegantní animace karet */
+        .poem-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .poem-card:hover {
+            border-color: rgba(212, 175, 99, 0.45);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Toast notifikace */
+        #toast {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400/30 selection:text-gold-200">
+
+    <!-- Canvas pro jemné sněžení -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Hlavní kontejner -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- Hlavička -->
+        <header class="text-center mb-8 sm:mb-10">
+            <div class="flex justify-end mb-2">
+                <button
+                    id="toggle-snow"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 text-xs text-gold-200/80 hover:text-gold-200 bg-forest-800/70 hover:bg-forest-700/80 border border-gold-400/20 rounded-full px-3 py-1.5 transition"
+                    title="Zapnout nebo vypnout sněžení"
+                >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                    </svg>
+                    <span id="snow-label">Sníh: zapnuto</span>
+                </button>
+            </div>
+
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-300 mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L9 8H4l4 4-2 6 6-3 6 3-2-6 4-4h-5z"/>
+                </svg>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-cream tracking-tight mb-2">
+                Vánoční básně
+            </h1>
+            <p class="text-sm sm:text-base text-gold-200/75 font-light max-w-lg mx-auto">
+                Malá rodinná sbírka s láskou, humorem a občasnou dokonalostí. Vyber si svou báseň, přečti ji nebo si ji pusť.
+            </p>
+        </header>
+
+        <!-- Vyhledávání a filtry -->
+        <section class="mb-8 space-y-4">
+            <!-- Vyhledávací pole -->
+            <div class="relative max-w-xl mx-auto">
+                <svg class="w-4 h-4 text-gold-300/60 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input
+                    id="search-input"
+                    type="search"
+                    placeholder="Hledat báseň, jméno nebo slovo (např. Dražejov, lednice)…"
+                    class="w-full bg-forest-900/80 border border-gold-400/25 focus:border-gold-400/60 rounded-full pl-11 pr-4 py-2.5 text-sm text-cream placeholder-gold-200/40 outline-none transition shadow-inner"
+                >
+            </div>
+
+            <!-- Rychlé filtry (čipy) -->
+            <div id="filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 justify-start sm:justify-center">
+                <!-- Generováno pomocí JS -->
+            </div>
+        </section>
+
+        <!-- Seznam básní -->
+        <main id="poems-container" class="space-y-6">
+            <!-- Generováno pomocí JS -->
+        </main>
+
+        <!-- Stav, když hledání nic nenajde -->
+        <div id="empty-state" class="hidden text-center py-16 px-4">
+            <p class="font-serif text-xl text-gold-200/80 mb-2">Žádná báseň neodpovídá hledání</p>
+            <p class="text-sm text-gold-200/50 mb-4">Zkus jiné klíčové slovo nebo vyber filtr „Všechny“.</p>
+            <button
+                type="button"
+                onclick="resetFilters()"
+                class="text-xs font-medium text-forest-950 bg-gold-300 hover:bg-gold-200 px-4 py-2 rounded-full transition"
+            >
+                Zobrazit všechny básně
+            </button>
+        </div>
+
+        <!-- Patička s nenápadnou nápovědou pro GitHub Pages -->
+        <footer class="mt-14 pt-6 border-t border-gold-400/15 text-center">
+            <details class="max-w-xl mx-auto text-left bg-forest-900/60 border border-gold-400/15 rounded-2xl overflow-hidden group">
+                <summary class="cursor-pointer px-4 py-3 text-xs text-gold-200/75 hover:text-gold-200 flex items-center justify-between select-none list-none">
+                    <span class="inline-flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+                        Jak tuhle stránku a MP3 nahrát na GitHub Pages
+                    </span>
+                    <svg class="w-4 h-4 text-gold-300/60 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </summary>
+                <div class="px-4 pb-4 pt-1 text-xs text-gold-200/70 space-y-2 leading-relaxed border-t border-gold-400/10">
+                    <p>1. Vytvoř na GitHubu nový veřejný repozitář a nahraj tento soubor jako <code class="text-gold-200 bg-forest-800 px-1.5 py-0.5 rounded">index.html</code>.</p>
+                    <p>2. Vedle něj vytvoř složku <code class="text-gold-200 bg-forest-800 px-1.5 py-0.5 rounded">audio/</code> a nahraj do ní zhudebněné soubory s těmito názvy:</p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 pl-4 list-disc text-gold-200/80">
+                        <li><code>audio/maminka.mp3</code></li>
+                        <li><code>audio/babicka.mp3</code></li>
+                        <li><code>audio/deda.mp3</code></li>
+                        <li><code>audio/tatka.mp3</code></li>
+                        <li><code>audio/tyna-honza.mp3</code></li>
+                        <li><code>audio/eva-michal.mp3</code></li>
+                        <li><code>audio/dan.mp3</code></li>
+                    </ul>
+                    <p>3. V <strong>Settings → Pages</strong> vyber větev <code>main</code> a složku <code>/ (root)</code>. Vygenerovanou adresu pak stačí dát do QR kódu na tištěné přání.</p>
+                </div>
+            </details>
+
+            <p class="mt-6 text-xs text-gold-200/40 font-light">
+                Veselé Vánoce 2026 • Rodinná edice
+            </p>
+        </footer>
+    </div>
+
+    <!-- Toast zpráva (kopírování / stažení) -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gold-300 text-forest-950 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 translate-y-3 pointer-events-none"
+    >
+        Text zkopírován do schránky
+    </div>
+
+    <script>
+        // Data básní (přesné finální verze)
+        const poems = [
+            {
+                id: 'maminka',
+                filterLabel: 'Maminka',
+                title: 'Pro maminku',
+                recipient: 'Maminka',
+                audio: 'audio/maminka.mp3',
+                text: `Potemnělá ulička, všude samý strach,
+krev tuhne v žilách, slyšíš padat prach,
+jak běsnící zvíře žene se vpřed,
+kolem jak kdyby zastavil se svět.
+
+V uličce všude akce a slevy,
+již při vstupu všem zmizely úsměvy,
+postrach všech obchodů, co najde každou chybu,
+od vstupní brány dal se teď do pohybu.
+
+Oslní krásou, rozumem odzbrojí,
+prodavačka prosí, ať ji nechá již na pokoji,
+to ovšem nebrání starostlivé matce blížící se k padesátce,
+aby zajistila, co její děti chtějí,
+to ona je má ze všeho nejraději,
+udělá pro ně, co na očích jim vidí,
+každý, kdo ji zná, jim ji jen tiše závidí.
+
+Ne každý člověk může být dokonalý,
+ne každý člověk zvládne vždy cokoli,
+ne každý člověk má pravdu vždycky,
+ne každý člověk dělá vše automaticky.
+
+Někteří lidé však zvládnou to vše,
+jsou to ti, co studovali ČVUT, ne VŠE,
+a jelikož má maminka je nejlepší inženýrka,
+zvládne to vše a ani jí nepulzuje žilka.
+
+Dnes však nemusíš celá dokonalá být,
+pojď si s námi jen dokonalý večer užít,
+veselé Vánoce a nechť všechny prodavačky vědí,
+že ty nepřestaneš, dokud se Štváni nenajedí.`
+            },
+            {
+                id: 'babicka',
+                filterLabel: 'Babička',
+                title: 'Pro babičku',
+                recipient: 'Babička',
+                audio: 'audio/babicka.mp3',
+                text: `Déšť se snáší kolem nás,
+na lících nás pálí mráz,
+městem jede vnouček,
+však co se mihne obrazem jeho obrouček,
+není to však malý klouček.
+
+Je to malá babička
+a něco jí zakrývá její červenající se líčka,
+mezi nemocné se vydala statečně,
+a aby se chránila dostatečně,
+má respirátor na tváři,
+došla totiž k lékaři.
+
+Doma je to hezké, nové,
+již nevadí ani počasí ledové,
+však něco přece doma zlobí,
+prý moc účinně to nepůsobí.
+
+Stará skříňka, uvnitř chlad,
+však něco přece jen staré není,
+to nemůžeme tak nechat,
+„Vy neslyšíte to vrnění?“
+Ne každý má tak dobrý sluch.
+„Co když tady bude pak puch?“
+Ne každý má tak dobrý zrak.
+„Co my budeme dělat pak?“
+Ne každý zvládne poznat to hned.
+„A bylo to takhle i předtím?“
+
+Však přišla na to hned naše babička,
+stojí za hovno ta stará lednička.
+Holt dokonalý člověk a odborník to pozná,
+že tahle lednice, ta je prostě hrozná.
+
+Dokonalí lidé, ti tvrdý chleba mají,
+každému radu vždycky dají
+a některým lidem dají radši příbory,
+ať mají čím jíst na loupačku brambory.
+
+Praha, Krumlov, Budějovice,
+to vše jsi stihla v předvánoční čas,
+přeji veselé Vánoce a ať nezlobí lednice,
+ať je v ní vždycky mráz.`
+            },
+            {
+                id: 'deda',
+                filterLabel: 'Děda',
+                title: 'Pro dědu',
+                recipient: 'Děda',
+                audio: 'audio/deda.mp3',
+                text: `V domě je ticho, v domě je klid,
+člověk se klidu nemůže nabažit,
+za okny nastala ukrutná zima,
+v zatepleném bytečku je však všem prima.
+
+Všichni si lebedí, je klidný okamžik,
+když vtom najednou strašlivý křik:
+„Krucifix, mámo, ta lednice je špatná
+a záruka nejspíš nebude už platná.“
+
+Dědeček, sic uřvaný již navždy,
+má rád své vnučky, vnoučky, no jako každý,
+nikdo však neumí jako on
+podat v loupání tak dobrý výkon.
+
+Brambora první, druhá, třetí
+a další se valí hned vzápětí,
+člověk je syt, břicho je plné,
+ovšem něco tak dobrého: „Přece to nezbude!“
+
+Někteří pro hvězdu nadřou se velice,
+lidé pak za jídlo platí na tisíce,
+ovšem někomu pro hvězdu stačí jen loupat,
+rozkrojit, dát máslo, osolit a koukat,
+jak olizují se mlsné tváře
+po jídle, co dovolíš si i bez lichváře.
+
+Dokonalý člověk i maličkosti dělá s láskou a péčí,
+ale i on se z virózy dlouho léčí,
+ovšem na rozdíl od běžného smrtelníka,
+kterého takový dokonalý člověk nebere za protivníka,
+nemá jen virus maličký,
+virus pro malé holčičky.
+
+Náš děda, ten totiž zvládne chytit to, co nikdo jiný nemůže,
+je to totiž virus, co napadá jen dokonalé muže.`
+            },
+            {
+                id: 'tatka',
+                filterLabel: 'Taťka',
+                title: 'Pro taťku',
+                recipient: 'Taťka',
+                audio: 'audio/tatka.mp3',
+                text: `Všude samý sníh, led, mráz,
+to vše by hned skolilo nás,
+pro někoho je to jen další nový den,
+kdy jeho tělo svlaží ledový pramen,
+nemoc pak ustane, tělo se zpevní,
+jak říkám, pro někoho jen další den všední.
+
+Procházka v ledu s dobrým přítelem,
+pro všechny ostatní s neznámým účelem,
+význam však procházka má hnedka dvojí,
+posílí tělo i mysl tvou.
+
+Někteří možná již vidí to mužné tělo,
+něco by to však ještě chtělo,
+chůze je sice pro tělo dobrá,
+běh, ten však z člověka udělá obra.
+
+Teď už zajisté všichni vidí
+dalšího z dokonalých lidí,
+skvostný je hned po dvojí stránce,
+fyzicky válečník, duševně vládce.
+
+Ovšem i vládce může mít chybičku,
+tenhleten špatně najde ti cestičku,
+řídí prý lépe než někteří z nás,
+když však má navigovat, zláme ti vaz.
+
+Veselé Vánoce, ledový muži,
+tobě, který každému rád poslouží,
+přeji spoustu naběhaných dálek
+a ať dostaneš nějaký pěkný dárek.`
+            },
+            {
+                id: 'tyna-honza',
+                filterLabel: 'Týna s Honzou',
+                title: 'Pro Týnu s Honzou',
+                recipient: 'Týna s Honzou',
+                audio: 'audio/tyna-honza.mp3',
+                text: `Krásné ráno, končí noc,
+rudé oči, v nich bezmoc,
+dítě řve, seč plíce stačí,
+rodiče mají blízko k pláči.
+
+Je to dar a je to radost,
+je to únava a je to starost,
+v noci sedí, tiše kouká,
+nato ihned řev ze sebe souká.
+
+Je to vlastně dokonalé dítě,
+co už se pohybuje hbitě,
+prý umí říkat houpy houpy,
+já to však neslyším, asi jsem hloupý.
+
+Pokud je to dítě tak dokonalé,
+tak ten, kdo o něj pečuje neustále,
+ten, kdo s ním vstává ve čtyři ráno,
+když v plíně má Olík nakakáno,
+ten musí být jistě dokonalý taky,
+tak pojďme se podívat na ty dva zázraky.
+
+Jedna učitelka bývalá,
+co svým maturantům květiny předávala,
+jeden člověk, co věčně mlčí
+a potom tím ztěžuje mou práci tvůrčí.
+
+Oba dva jsou již teď výborní rodiče,
+zatím mají kliku a ušetřili za holiče,
+navíc tento rok již konečně mají kde bydlet
+a nemají tak již nad sebou prarodičovský dohled.
+
+Přeji vám alespoň o Vánocích trochu klidu,
+ať z vás to dítě neudělá invalidu,
+ať z něj vyroste další Krejčí či Němeček
+a hlavně ať je to zdravý, chytrý chlapeček.`
+            },
+            {
+                id: 'eva-michal',
+                filterLabel: 'Eva s Michalem',
+                title: 'Pro Evu s Michalem',
+                recipient: 'Eva s Michalem',
+                audio: 'audio/eva-michal.mp3',
+                text: `Poklidná jízda, člověk na křižovatce staví,
+od COOPu se řítí nějaký blázen nedočkavý,
+však někteří z nás už dávno vědí,
+že není to blázen, kdo na místě řidiče sedí.
+
+Sedí tam totiž Nováková Eva,
+a tak ostatní může zchladit úleva,
+neboť takový dokonalý řidič,
+a navíc ještě čerstvý prarodič,
+může si dovolit jezdit jak střela,
+a protože auto dělá vždy jen to, co Evina chtěla,
+oceňte všichni v klidu její dokonalý um,
+až kolem vás pojede, jak kdyby jí hořel dům.
+
+Jen dávejte pozor, i učitelka se někdy sekne,
+to, že je někde Stopka, je sice pěkné,
+ovšem tuhle střelu to nezastaví,
+tak myslete raději na svoje zdraví.
+
+Možná že chvátá domů potěšit muže,
+jenž s každým problémem v autě ti pomůže,
+on spravuje ten servis nejlepší,
+s autem jedině k němu, to ho potěší.
+
+On přijde vždy všude jako první,
+a i když nejsme příbuzní pokrevní,
+je to také dokonalý bourák,
+stejně jako ta Eviny Fabie,
+chodí na procházku, když padne soumrak,
+bez pořádné procházky ho moc neužije.
+
+Ještě nedávno u Skuherského studoval
+a tenhle rok již padesátku oslavoval,
+přeji mu tedy alespoň dalších padesát let
+a ať každý den je lepší než ten den předešlý.
+
+Veselé Vánoce i Evino,
+aspoň se připoutej, povinně.`
+            },
+            {
+                id: 'dan',
+                filterLabel: 'Dan',
+                title: 'Pro Dana',
+                recipient: 'Dan',
+                audio: 'audio/dan.mp3',
+                footnote: '* kromě toho porazit Dražejov',
+                text: `Strakonice, malé město,
+jen těžko zde člověk najde místo,
+proto se musí občas vzdálit,
+aby mohl ty těžký prachy sbalit.
+
+Dokonalý hokejista,
+ten má vždy u sebe ten kámen, to dozajista,
+a tento borec v kapse taky najde vždy puk,
+ovšem nehraje hokej tenhleten kluk,
+tenhle kluk kope za Balvany,
+to je takový tým v horší polovině tabulky schovaný.
+
+K Vánocům ti tedy přeji,
+abys při příjezdu do Dražejova neměl žádnou naději,
+aby poté nebolelo, až povezeš domů bůra
+a necítil ses jako bambula.
+
+Také přeji, ať je byt hotov aspoň příští rok
+a aby nepřišel zase další šok,
+že není to nakonec leden, únor ani březen,
+ale že nějaký problém byl nalezen
+a že se to přesune na květen raději,
+no a když už budeš mít naději,
+tak přijde ten zápas v Dražejově, na který jste raději jezdit neměli,
+no a ty pak budeš úplně v prdeli.
+
+Přeji ti tedy, aby byl byt co nejdříve dostaven
+a ty pak, po celém dni unaven,
+měl kde v hlavním městě složit hlavu
+a měl sis kde ráno udělat kávu,
+až půjdeš jako další dokonalý účetní naší rodiny
+pracovat na dlouhé hodiny.
+
+Veselé Vánoce a splň si, co chceš,
+když budeš chtít, tak všechno dokážeš. *`
+            }
+        ];
+
+        let activeFilter = 'all';
+        let toastTimeout;
+
+        const searchInput = document.getElementById('search-input');
+        const filterChipsContainer = document.getElementById('filter-chips');
+        const poemsContainer = document.getElementById('poems-container');
+        const emptyState = document.getElementById('empty-state');
+        const toastEl = document.getElementById('toast');
+
+        // Zobrazení toast zprávy
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+            }, 2200);
+        }
+
+        // Vykreslení filtrovacích čipů
+        function renderChips() {
+            const items = [{ id: 'all', label: 'Vše' }, ...poems.map(p => ({ id: p.id, label: p.filterLabel }))];
+            filterChipsContainer.innerHTML = items.map(item => {
+                const isActive = activeFilter === item.id;
+                const classes = isActive
+                    ? 'bg-gold-300 text-forest-950 font-medium border-gold-300'
+                    : 'bg-forest-900/70 text-gold-200/80 border-gold-400/20 hover:border-gold-400/50 hover:text-cream';
+                return `
+                    <button
+                        type="button"
+                        data-filter="${item.id}"
+                        class="shrink-0 text-xs px-3.5 py-1.5 rounded-full border transition ${classes}"
+                    >
+                        ${item.label}
+                    </button>
+                `;
+            }).join('');
+
+            filterChipsContainer.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.getAttribute('data-filter');
+                    renderChips();
+                    renderPoems();
+                });
+            });
+        }
+
+        // Pomocná funkce pro zformátování textu básně do odstavců
+        function formatPoemHtml(text) {
+            return text
+                .split('\n\n')
+                .map(stanza => {
+                    const lines = stanza
+                        .split('\n')
+                        .map(line => line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))
+                        .join('<br>');
+                    return `<p class="mb-4 last:mb-0 leading-relaxed">${lines}</p>`;
+                })
+                .join('');
+        }
+
+        // Vykreslení karet básní podle filtru a hledání
+        function renderPoems() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            const filtered = poems.filter(poem => {
+                const matchesChip = activeFilter === 'all' || poem.id === activeFilter;
+                if (!matchesChip) return false;
+                if (!query) return true;
+                const haystack = [
+                    poem.title,
+                    poem.recipient,
+                    poem.filterLabel,
+                    poem.text,
+                    poem.footnote || ''
+                ].join(' ').toLowerCase();
+                return haystack.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                poemsContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            poemsContainer.innerHTML = filtered.map(poem => `
+                <article class="poem-card bg-forest-900/80 backdrop-blur-sm border border-gold-400/20 rounded-2xl p-5 sm:p-8 shadow-lg">
+                    <!-- Hlavička karty -->
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-5 pb-4 border-b border-gold-400/15">
+                        <div>
+                            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-cream tracking-tight">
+                                ${poem.title}
+                            </h2>
+                        </div>
+                        <span class="inline-flex items-center text-[11px] font-medium uppercase tracking-wider text-gold-300 bg-gold-400/10 border border-gold-400/25 rounded-full px-3 py-1">
+                            ${poem.recipient}
+                        </span>
+                    </div>
+
+                    <!-- Text básně -->
+                    <div class="text-[15px] sm:text-base text-cream/90 font-light max-w-2xl">
+                        ${formatPoemHtml(poem.text)}
+                    </div>
+
+                    ${poem.footnote ? `
+                        <div class="mt-5 pt-3 border-t border-gold-400/15">
+                            <p class="text-xs italic text-gold-200/75">${poem.footnote}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Audio přehrávač -->
+                    <div class="mt-6 pt-5 border-t border-gold-400/15">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gold-200/80">
+                                <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                                </svg>
+                                Zhudebněná verze
+                            </span>
+                            <span id="audio-status-${poem.id}" class="hidden text-[11px] text-gold-300/70 italic">
+                                Soubor ${poem.audio} zatím není nahraný
+                            </span>
+                        </div>
+                        <audio
+                            controls
+                            preload="none"
+                            src="${poem.audio}"
+                            onerror="handleAudioError('${poem.id}')"
+                            data-poem-id="${poem.id}"
+                        ></audio>
+                    </div>
+
+                    <!-- Akční tlačítka -->
+                    <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                        <button
+                            type="button"
+                            onclick="copyPoem('${poem.id}')"
+                            class="inline-flex items-center gap-1.5 text-xs font-medium text-cream bg-forest-800 hover:bg-forest-700 border border-gold-400/20 rounded-full px-3.5 py-2 transition"
+                        >
+                            <svg class="w-3.5 h-3.5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            Kopírovat text
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="downloadTxt('${poem.id}')"
+                            class="inline-flex items-center gap-1.5 text-xs font-medium text-cream bg-forest-800 hover:bg-forest-700 border border-gold-400/20 rounded-full px-3.5 py-2 transition"
+                        >
+                            <svg class="w-3.5 h-3.5 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+                            </svg>
+                            Stáhnout text (.txt)
+                        </button>
+
+                        <a
+                            href="${poem.audio}"
+                            download="${poem.id}.mp3"
+                            class="inline-flex items-center gap-1.5 text-xs font-medium text-forest-950 bg-gold-300 hover:bg-gold-200 rounded-full px-3.5 py-2 transition"
+                        >
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Stáhnout audio (.mp3)
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+
+            // Při chybějícím MP3 zdroji zobrazíme nenápadnou poznámku
+            poemsContainer.querySelectorAll('audio').forEach(audioEl => {
+                audioEl.addEventListener('error', () => {
+                    handleAudioError(audioEl.getAttribute('data-poem-id'));
+                });
+            });
+        }
+
+        function handleAudioError(poemId) {
+            const status = document.getElementById(`audio-status-${poemId}`);
+            if (status) status.classList.remove('hidden');
+        }
+
+        function getFullPoemText(poem) {
+            let content = `${poem.title} (${poem.recipient})\n\n${poem.text}`;
+            if (poem.footnote) {
+                content += `\n\n${poem.footnote}`;
+            }
+            return content;
+        }
+
+        // Kopírování textu (bezpečné pro iFrame přes execCommand fallback)
+        function copyPoem(poemId) {
+            const poem = poems.find(p => p.id === poemId);
+            if (!poem) return;
+            const fullText = getFullPoemText(poem);
+
+            const textarea = document.createElement('textarea');
+            textarea.value = fullText;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Text zkopírován do schránky');
+            } catch (err) {
+                showToast('Kopírování se nepodařilo');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // Stažení textu jako UTF-8 .txt soubor
+        function downloadTxt(poemId) {
+            const poem = poems.find(p => p.id === poemId);
+            if (!poem) return;
+            const fullText = getFullPoemText(poem);
+            const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${poem.id}.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 100);
+            showToast(`Stahování: ${poem.id}.txt`);
+        }
+
+        function resetFilters() {
+            activeFilter = 'all';
+            searchInput.value = '';
+            renderChips();
+            renderPoems();
+        }
+
+        searchInput.addEventListener('input', renderPoems);
+
+        // Jemné sněžení na canvasu
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        const toggleSnowBtn = document.getElementById('toggle-snow');
+        const snowLabel = document.getElementById('snow-label');
+        let snowEnabled = true;
+        let flakes = [];
+        let animationFrameId = null;
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+
+        function initFlakes() {
+            const count = Math.min(45, Math.floor(window.innerWidth / 28));
+            flakes = Array.from({ length: count }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 1.8 + 0.6,
+                d: Math.random() * 0.45 + 0.2,
+                vx: (Math.random() - 0.5) * 0.35,
+                alpha: Math.random() * 0.45 + 0.15
+            }));
+        }
+
+        function drawSnow() {
+            if (!snowEnabled) return;
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+            for (const f of flakes) {
+                snowCtx.beginPath();
+                snowCtx.fillStyle = `rgba(249, 245, 235, ${f.alpha})`;
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fill();
+
+                f.y += f.d;
+                f.x += f.vx;
+
+                if (f.y > snowCanvas.height + 5) {
+                    f.y = -5;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+                if (f.x > snowCanvas.width + 5) f.x = -5;
+                if (f.x < -5) f.x = snowCanvas.width + 5;
+            }
+            animationFrameId = requestAnimationFrame(drawSnow);
+        }
+
+        toggleSnowBtn.addEventListener('click', () => {
+            snowEnabled = !snowEnabled;
+            snowLabel.textContent = snowEnabled ? 'Sníh: zapnuto' : 'Sníh: vypnuto';
+            snowCanvas.style.opacity = snowEnabled ? '1' : '0';
+            if (snowEnabled) {
+                drawSnow();
+            } else if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            resizeSnowCanvas();
+            initFlakes();
+        });
+
+        window.onload = function () {
+            renderChips();
+            renderPoems();
+            resizeSnowCanvas();
+            initFlakes();
+            drawSnow();
+        };
+    </script>
+</body>
+</html>
