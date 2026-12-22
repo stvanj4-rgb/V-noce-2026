@@ -1,495 +1,378 @@
 <!DOCTYPE html>
 <html lang="cs" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vánoční básně 2026</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-        /* Barevné proměnné pro Noční (výchozí) a Světlý režim */
-        :root,
-        [data-theme="dark"] {
-            --bg-main: #091512;
-            --bg-grad-1: rgba(212, 175, 99, 0.09);
-            --bg-grad-2: rgba(124, 58, 92, 0.14);
-            --surface: rgba(15, 31, 26, 0.86);
-            --surface-elevated: #142a23;
-            --surface-pill: rgba(20, 42, 35, 0.85);
-            --border-subtle: rgba(212, 175, 99, 0.18);
-            --border-hover: rgba(212, 175, 99, 0.45);
-            --text-primary: #f7f2e7;
-            --text-secondary: rgba(247, 242, 231, 0.72);
-            --text-muted: rgba(247, 242, 231, 0.48);
-            --accent-gold: #dfbc74;
-            --accent-gold-strong: #c99e48;
-            --accent-gold-text: #0a1612;
-            --accent-berry: #b86a93;
-            --accent-berry-soft: rgba(184, 106, 147, 0.16);
-            --snow-color: rgba(255, 250, 240, 0.55);
-            --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veselé Vánoce – Vánoční básně</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0b14;
+      --bg-elevated: rgba(25, 21, 38, 0.82);
+      --bg-card: rgba(26, 22, 40, 0.86);
+      --bg-card-hover: rgba(34, 28, 52, 0.94);
+      --text: #f5f2fb;
+      --text-muted: #a99ec0;
+      --accent: #9b6dff;
+      --accent-hover: #b18bff;
+      --accent-soft: rgba(155, 109, 255, 0.16);
+      --gold: #f6d365;
+      --gold-soft: rgba(246, 211, 101, 0.14);
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      --player-bg: rgba(17, 14, 27, 0.92);
+    }
 
-        [data-theme="light"] {
-            --bg-main: #f8f3ea;
-            --bg-grad-1: rgba(194, 153, 71, 0.14);
-            --bg-grad-2: rgba(155, 74, 114, 0.08);
-            --surface: rgba(255, 252, 245, 0.92);
-            --surface-elevated: #f1e9da;
-            --surface-pill: #efe6d5;
-            --border-subtle: rgba(140, 108, 52, 0.22);
-            --border-hover: rgba(140, 108, 52, 0.52);
-            --text-primary: #1c2421;
-            --text-secondary: #4a5550;
-            --text-muted: #727c77;
-            --accent-gold: #9a6f20;
-            --accent-gold-strong: #845c16;
-            --accent-gold-text: #fffcf5;
-            --accent-berry: #8c3f68;
-            --accent-berry-soft: rgba(140, 63, 104, 0.11);
-            --snow-color: rgba(160, 140, 110, 0.45);
-            --shadow-card: 0 10px 28px -12px rgba(45, 35, 20, 0.14);
-        }
+    html[data-theme="light"] {
+      --bg: #f6f2fb;
+      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-hover: #ffffff;
+      --text: #1f192c;
+      --text-muted: #655a79;
+      --accent: #7341e0;
+      --accent-hover: #5c2cc7;
+      --accent-soft: rgba(115, 65, 224, 0.11);
+      --gold: #c98a00;
+      --gold-soft: rgba(201, 138, 0, 0.12);
+      --border: rgba(31, 25, 44, 0.1);
+      --shadow: 0 12px 30px rgba(45, 25, 90, 0.08);
+      --player-bg: rgba(255, 255, 255, 0.94);
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        body {
-            background-color: var(--bg-main);
-            background-image:
-                radial-gradient(circle at 12% 8%, var(--bg-grad-1) 0%, transparent 42%),
-                radial-gradient(circle at 88% 85%, var(--bg-grad-2) 0%, transparent 48%);
-            color: var(--text-primary);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background-color 0.35s ease, color 0.35s ease;
-        }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(155, 109, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(246, 211, 101, 0.08), transparent 30%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 118px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-        .font-serif {
-            font-family: 'Playfair Display', Georgia, serif;
-        }
+    .font-serif-title {
+      font-family: "Playfair Display", Georgia, serif;
+    }
 
-        /* Jemné sněžení */
-        #snow-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            transition: opacity 0.4s ease;
-        }
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        /* Skrytí scrollbar u vodorovného filtru na mobilu */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
 
-        /* Styl karet */
-        .poem-card {
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-            backdrop-filter: blur(10px);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease;
-        }
+    .surface-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(155, 109, 255, 0.42);
+      transform: translateY(-2px);
+    }
 
-        .poem-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
-        }
+    .surface-card.is-playing {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(246, 211, 101, 0.35), var(--shadow);
+    }
 
-        .poem-card.is-playing {
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 0 1px rgba(223, 188, 116, 0.25), var(--shadow-card);
-        }
+    .control-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
 
-        /* Vlastní progress bar */
-        .progress-track {
-            position: relative;
-            height: 6px;
-            border-radius: 9999px;
-            background: var(--border-subtle);
-            cursor: pointer;
-            overflow: hidden;
-        }
+    .control-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, var(--accent-gold), var(--accent-berry));
-            transition: width 0.08s linear;
-        }
+    .filter-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
 
-        /* Toast notifikace */
-        #toast {
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
 
-        /* Mini-player na spodním okraji */
-        #mini-player {
-            background: var(--surface-elevated);
-            border-top: 1px solid var(--border-subtle);
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
-            backdrop-filter: blur(14px);
-            transform: translateY(115%);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+    .filter-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-        #mini-player.visible {
-            transform: translateY(0);
-        }
+    .version-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
 
-        /* Tisk pouze otevřené básně */
-        @media print {
-            body * {
-                visibility: hidden !important;
-            }
-            #snow-canvas, #mini-player, #toast, .no-print {
-                display: none !important;
-            }
-            #print-area, #print-area * {
-                visibility: visible !important;
-            }
-            #print-area {
-                position: fixed !important;
-                left: 0 !important;
-                top: 0 !important;
-                width: 100% !important;
-                background: #ffffff !important;
-                color: #111111 !important;
-                padding: 2.2cm !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
-        }
-    </style>
+    .version-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .version-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .poem-preview {
+      color: var(--text-muted);
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .player-bar {
+      background: var(--player-bg);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    .modal-backdrop {
+      background: rgba(8, 6, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: #111 !important;
+        background: #fff !important;
+        padding: 24px !important;
+      }
+    }
+  </style>
 </head>
-<body class="antialiased pb-28">
+<body>
+  <!-- Padající sníh na pozadí -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-    <!-- Canvas pro padající sníh -->
-    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-10">
+    <!-- Horní lišta s přepínači -->
+    <nav class="flex justify-end items-center gap-2.5 mb-4">
+      <button
+        id="snowToggleBtn"
+        type="button"
+        class="control-pill px-3.5 py-2 rounded-full text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
+        aria-label="Zapnout nebo vypnout sněžení"
+      >
+        <span id="snowIcon">❄️</span>
+        <span id="snowLabel">Sníh</span>
+      </button>
+      <button
+        id="themeToggleBtn"
+        type="button"
+        class="control-pill px-3.5 py-2 rounded-full text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
+        aria-label="Přepnout světlý nebo tmavý režim"
+      >
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Světlý režim</span>
+      </button>
+    </nav>
 
-    <!-- Hlavní audio element pro souvislé přehrávání -->
-    <audio id="global-audio" preload="none"></audio>
+    <!-- Úvodní vánoční sekce -->
+    <header class="text-center max-w-2xl mx-auto pt-4 pb-8 sm:pt-8 sm:pb-10">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase mb-5"
+        style="background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(246, 211, 101, 0.28);"
+      >
+        <span>✨</span>
+        <span>Vánoční přání</span>
+      </div>
 
-    <!-- Hlavní obsah stránky -->
-    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <h1 class="font-serif-title text-4xl sm:text-6xl font-bold tracking-tight mb-5" style="color: var(--text);">
+        Veselé Vánoce
+      </h1>
 
-        <!-- Horní lišta s ovládáním -->
-        <div class="flex items-center justify-between gap-2 mb-6 no-print">
-            <span class="text-xs font-medium tracking-widest uppercase" style="color: var(--text-muted);">
-                Rodinná sbírka
-            </span>
+      <p class="text-base sm:text-lg leading-relaxed mb-7" style="color: var(--text-muted);">
+        Ať jsou letošní svátky plné klidu, smíchu, pohody a společných chvil s těmi, které máte nejraději. Pro každého z vás tu pod stromečkem čeká malé vánoční přání k přečtení i k poslechu.
+      </p>
 
-            <div class="flex items-center gap-2">
-                <!-- Přepínač sněhu -->
-                <button
-                    id="toggle-snow"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3 py-1.5 transition"
-                    style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-secondary);"
-                    aria-label="Zapnout nebo vypnout sněžení"
-                >
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
-                    </svg>
-                    <span id="snow-label">Sníh: zapnuto</span>
-                </button>
+      <div class="flex justify-center">
+        <button
+          id="playAllBtn"
+          type="button"
+          class="px-7 py-3.5 rounded-full text-white font-semibold text-base shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center gap-2.5 cursor-pointer"
+          style="background: var(--accent);"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>Přehrát vše</span>
+        </button>
+      </div>
+    </header>
 
-                <!-- Přepínač Noční / Světlý režim -->
-                <button
-                    id="toggle-theme"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3 py-1.5 transition"
-                    style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-secondary);"
-                    aria-label="Přepnout režim zobrazení"
-                >
-                    <svg id="theme-icon-moon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <svg id="theme-icon-sun" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"/>
-                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-                    </svg>
-                    <span id="theme-label">Noční</span>
-                </button>
-            </div>
+    <!-- Vyhledávání a filtry -->
+    <section class="mb-8 space-y-4">
+      <div class="max-w-md mx-auto relative">
+        <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Hledat báseň nebo slovo..."
+          class="w-full pl-11 pr-4 py-3 rounded-full text-sm sm:text-base outline-none transition"
+          style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text);"
+        />
+      </div>
+
+      <div id="filterBar" class="flex flex-wrap justify-center gap-2"></div>
+    </section>
+
+    <!-- Mřížka s kartami básní -->
+    <main id="poemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></main>
+
+    <!-- Prázdný stav při nenalezení -->
+    <div id="emptyState" class="hidden text-center py-14">
+      <p class="text-lg font-medium mb-2">Žádná báseň nebyla nalezena.</p>
+      <p class="text-sm" style="color: var(--text-muted);">Zkuste upravit vyhledávání nebo zvolit filtr „Vše“.</p>
+    </div>
+  </div>
+
+  <!-- Spodní sticky mini-přehrávač -->
+  <div id="miniPlayer" class="player-bar fixed bottom-0 left-0 right-0 z-30 hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-2.5">
+      <!-- Horní řada: info + ovládání + hlasitost -->
+      <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+        <div class="min-w-0 flex-1">
+          <div id="mpTitle" class="font-semibold text-sm sm:text-base truncate">—</div>
+          <div id="mpVersion" class="text-xs truncate" style="color: var(--gold);">Verze 1</div>
         </div>
 
-        <!-- Hlavička -->
-        <header class="text-center mb-8 sm:mb-10 no-print">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4"
-                 style="background: var(--accent-berry-soft); border: 1px solid var(--border-subtle); color: var(--accent-gold);">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2l2.4 5.2L20 8l-4 4 .9 5.6L12 15l-4.9 2.6L8 12 4 8l5.6-.8L12 2z"/>
-                </svg>
-            </div>
-
-            <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight mb-3">
-                Vánoční básně 2026
-            </h1>
-            <p class="text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed mb-6" style="color: var(--text-secondary);">
-                Malá rodinná sbírka veršů a jejich zhudebněných verzí. Posaď se s něčím teplým, vyber si svou báseň a pusť si ji nebo si ji v klidu přečti.
-            </p>
-
-            <!-- Hlavní tlačítko Přehrát vše -->
-            <button
-                id="play-all-btn"
-                type="button"
-                class="inline-flex items-center gap-2 text-sm font-medium rounded-full px-6 py-2.5 shadow-lg transition hover:scale-[1.02] active:scale-[0.98]"
-                style="background: var(--accent-gold); color: var(--accent-gold-text);"
-            >
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z"/>
-                </svg>
-                <span>Přehrát vše (playlist)</span>
-            </button>
-        </header>
-
-        <!-- Vyhledávání a filtry příjemců -->
-        <section class="mb-8 space-y-4 no-print">
-            <div class="relative max-w-xl mx-auto">
-                <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
-                </svg>
-                <input
-                    id="search-input"
-                    type="search"
-                    placeholder="Hledat báseň, jméno nebo slovo (např. lednice, Dražejov, Olík)…"
-                    class="w-full rounded-full pl-11 pr-4 py-2.5 text-sm outline-none transition"
-                    style="background: var(--surface); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                >
-            </div>
-
-            <div id="filter-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 justify-start sm:justify-center">
-                <!-- Generováno pomocí JS -->
-            </div>
-        </section>
-
-        <!-- Mřížka karet -->
-        <main id="poems-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 no-print">
-            <!-- Generováno pomocí JS -->
-        </main>
-
-        <!-- Prázdný stav při vyhledávání -->
-        <div id="empty-state" class="hidden text-center py-16 px-4 no-print">
-            <p class="font-serif text-xl mb-2" style="color: var(--text-primary);">Žádná báseň neodpovídá hledání</p>
-            <p class="text-sm mb-5" style="color: var(--text-muted);">Zkus jiné klíčové slovo nebo zobraz všechny básně.</p>
-            <button
-                type="button"
-                onclick="resetFilters()"
-                class="text-xs font-medium rounded-full px-4 py-2 transition"
-                style="background: var(--accent-gold); color: var(--accent-gold-text);"
-            >
-                Zobrazit vše
-            </button>
+        <div class="flex items-center gap-2">
+          <button id="mpPrevBtn" type="button" class="control-pill p-2.5 rounded-full cursor-pointer" title="Předchozí">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button id="mpPlayPauseBtn" type="button" class="p-3 rounded-full text-white cursor-pointer transition hover:opacity-90" style="background: var(--accent);" title="Přehrát / Pozastavit">
+            <svg id="mpPlayIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="mpPauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button id="mpNextBtn" type="button" class="control-pill p-2.5 rounded-full cursor-pointer" title="Další">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16 18h2V6h-2zM6 18l8.5-6L6 6z"/></svg>
+          </button>
         </div>
 
-        <!-- Patička -->
-        <footer class="mt-14 pt-6 text-center text-xs no-print" style="border-top: 1px solid var(--border-subtle); color: var(--text-muted);">
-            Veselé Vánoce 2026 &bull; 7 básní &bull; 13 nahrávek
-        </footer>
-    </div>
-
-    <!-- Modal pro čtení a tisk básně -->
-    <div id="reading-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
-        <!-- Pozadí -->
-        <div id="modal-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-
-        <!-- Obsah modalu -->
-        <div class="relative z-10 w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl"
-             style="background: var(--surface-elevated); border: 1px solid var(--border-subtle);">
-
-            <!-- Horní lišta modalu -->
-            <div class="flex items-center justify-between gap-2 px-5 py-4 no-print" style="border-bottom: 1px solid var(--border-subtle);">
-                <div class="flex items-center gap-2 min-w-0">
-                    <span id="modal-badge" class="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full"
-                          style="background: var(--accent-berry-soft); color: var(--accent-berry);">
-                        1 verze
-                    </span>
-                    <span class="text-xs truncate" style="color: var(--text-muted);">Režim čtení</span>
-                </div>
-
-                <div class="flex items-center gap-1.5">
-                    <!-- Změna velikosti písma -->
-                    <button
-                        type="button"
-                        onclick="adjustFontSize(-1)"
-                        class="text-xs font-semibold rounded-lg px-2.5 py-1.5 transition"
-                        style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                        title="Zmenšit písmo"
-                    >
-                        A-
-                    </button>
-                    <button
-                        type="button"
-                        onclick="adjustFontSize(1)"
-                        class="text-xs font-semibold rounded-lg px-2.5 py-1.5 transition"
-                        style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                        title="Zvětšit písmo"
-                    >
-                        A+
-                    </button>
-
-                    <!-- Zavřít -->
-                    <button
-                        type="button"
-                        onclick="closeModal()"
-                        class="ml-1 inline-flex items-center justify-center w-8 h-8 rounded-full transition"
-                        style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                        aria-label="Zavřít"
-                    >
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 6L6 18M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Integrovaný audio přehrávač v modalu -->
-            <div class="px-5 py-3.5 no-print" style="background: var(--surface); border-bottom: 1px solid var(--border-subtle);">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div id="modal-version-tabs" class="flex flex-wrap items-center gap-1.5">
-                        <!-- Přepínače verzí generované JS -->
-                    </div>
-                    <button
-                        id="modal-play-btn"
-                        type="button"
-                        class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3.5 py-1.5 transition"
-                        style="background: var(--accent-gold); color: var(--accent-gold-text);"
-                    >
-                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        <span>Přehrát</span>
-                    </button>
-                </div>
-                <p id="modal-audio-error" class="hidden text-xs italic" style="color: var(--accent-berry);">
-                    Soubor nebyl nalezen. Při nahrání na GitHub Pages se přehraje automaticky.
-                </p>
-            </div>
-
-            <!-- Scrollovatelný text básně (tisková oblast) -->
-            <div id="print-area" class="flex-1 overflow-y-auto px-6 sm:px-8 py-6">
-                <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold mb-5"></h2>
-                <div id="modal-poem-text" class="font-serif leading-relaxed whitespace-pre-line transition-all" style="font-size: 18px;"></div>
-                <div id="modal-footnote" class="hidden mt-6 pt-3 text-sm italic" style="border-top: 1px solid var(--border-subtle); color: var(--text-secondary);"></div>
-            </div>
-
-            <!-- Spodní akce v modalu -->
-            <div class="flex flex-wrap items-center gap-2 px-5 py-3.5 no-print" style="border-top: 1px solid var(--border-subtle); background: var(--surface);">
-                <button
-                    type="button"
-                    onclick="copyActiveModalPoem()"
-                    class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3.5 py-2 transition"
-                    style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                >
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                    </svg>
-                    Kopírovat text
-                </button>
-                <button
-                    type="button"
-                    onclick="downloadActiveModalTxt()"
-                    class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3.5 py-2 transition"
-                    style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                >
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
-                    </svg>
-                    Stáhnout .txt
-                </button>
-                <button
-                    type="button"
-                    onclick="window.print()"
-                    class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3.5 py-2 transition ml-auto"
-                    style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                >
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
-                    </svg>
-                    Tisk
-                </button>
-            </div>
+        <div class="flex items-center gap-3 justify-end flex-1 min-w-[140px]">
+          <button
+            id="mpReadBtn"
+            type="button"
+            class="control-pill px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer"
+          >
+            Zobrazit text
+          </button>
+          <div class="hidden sm:flex items-center gap-2">
+            <svg class="w-4 h-4" style="color: var(--text-muted);" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+            </svg>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.9" class="w-20 cursor-pointer" aria-label="Hlasitost" />
+          </div>
         </div>
+      </div>
+
+      <!-- Spodní řada: progress bar + čas -->
+      <div class="flex items-center gap-3">
+        <span id="mpCurrentTime" class="text-xs tabular-nums w-10 text-right" style="color: var(--text-muted);">0:00</span>
+        <input id="progressSlider" type="range" min="0" max="100" value="0" step="0.1" class="flex-1 h-1.5 cursor-pointer" aria-label="Průběh přehrávání" />
+        <span id="mpDuration" class="text-xs tabular-nums w-10" style="color: var(--text-muted);">0:00</span>
+      </div>
     </div>
+  </div>
 
-    <!-- Perzistentní spodní mini-přehrávač -->
-    <div id="mini-player" class="fixed bottom-0 left-0 right-0 z-40 px-4 py-3 no-print">
-        <div class="max-w-5xl mx-auto flex flex-col gap-2">
-            <!-- Horní řádek: Info + ovládání -->
-            <div class="flex items-center justify-between gap-3">
-                <div class="min-w-0 flex items-center gap-3">
-                    <div class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center"
-                         style="background: var(--accent-berry-soft); color: var(--accent-gold);">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <div id="mp-title" class="text-sm font-semibold truncate">Pro maminku</div>
-                        <div id="mp-subtitle" class="text-xs truncate" style="color: var(--text-muted);">Verze 1</div>
-                    </div>
-                </div>
+  <!-- Modální okno pro čtení básně -->
+  <div id="readModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div
+      class="surface-card rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden"
+      style="background: var(--bg-card-hover);"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="flex items-center justify-between gap-3 px-6 py-4" style="border-bottom: 1px solid var(--border);">
+        <h2 id="modalTitle" class="font-serif-title text-2xl font-bold truncate"></h2>
+        <button id="modalCloseBtn" type="button" class="control-pill w-9 h-9 rounded-full inline-flex items-center justify-center cursor-pointer" aria-label="Zavřít">
+          ✕
+        </button>
+      </div>
 
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <button type="button" onclick="playPrevTrack()" class="w-8 h-8 rounded-full flex items-center justify-center transition hover:opacity-80" style="color: var(--text-primary);" aria-label="Předchozí">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-                    </button>
-
-                    <button id="mp-play-pause" type="button" onclick="togglePlayPause()" class="w-10 h-10 rounded-full flex items-center justify-center shadow transition hover:scale-105" style="background: var(--accent-gold); color: var(--accent-gold-text);" aria-label="Přehrát nebo pozastavit">
-                        <svg id="mp-icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        <svg id="mp-icon-pause" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                    </button>
-
-                    <button type="button" onclick="playNextTrack()" class="w-8 h-8 rounded-full flex items-center justify-center transition hover:opacity-80" style="color: var(--text-primary);" aria-label="Další">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                    </button>
-
-                    <button type="button" onclick="closeMiniPlayer()" class="ml-1 w-8 h-8 rounded-full flex items-center justify-center transition hover:opacity-80" style="color: var(--text-muted);" aria-label="Zavřít přehrávač">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 6L6 18M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Spodní řádek: Progress bar + časy -->
-            <div class="flex items-center gap-2.5">
-                <span id="mp-current-time" class="text-[11px] tabular-nums w-9 text-right" style="color: var(--text-muted);">0:00</span>
-                <div id="mp-progress-track" class="progress-track flex-1">
-                    <div id="mp-progress-fill" class="progress-fill"></div>
-                </div>
-                <span id="mp-duration" class="text-[11px] tabular-nums w-9" style="color: var(--text-muted);">0:00</span>
-            </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-3" style="border-bottom: 1px solid var(--border);">
+        <div class="flex items-center gap-2">
+          <button id="fontMinusBtn" type="button" class="control-pill px-3 py-1 rounded-full text-sm font-semibold cursor-pointer">A-</button>
+          <button id="fontPlusBtn" type="button" class="control-pill px-3 py-1 rounded-full text-sm font-semibold cursor-pointer">A+</button>
         </div>
-    </div>
+        <div class="flex items-center gap-2">
+          <button id="modalPrintBtn" type="button" class="control-pill px-3.5 py-1.5 rounded-full text-sm font-medium cursor-pointer">Tisknout</button>
+          <button id="modalDownloadBtn" type="button" class="control-pill px-3.5 py-1.5 rounded-full text-sm font-medium cursor-pointer">Stáhnout .txt</button>
+        </div>
+      </div>
 
-    <!-- Toast notifikace -->
-    <div id="toast" role="status" aria-live="polite"
-         class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 -translate-y-2 pointer-events-none"
-         style="background: var(--accent-gold); color: var(--accent-gold-text);">
-        Hotovo
+      <div id="printArea" class="overflow-y-auto px-6 py-6 flex-1">
+        <div id="modalPoemText" class="whitespace-pre-line leading-relaxed" style="font-size: 1.08rem;"></div>
+        <p id="modalFootnote" class="hidden mt-6 pt-4 text-sm italic" style="border-top: 1px solid var(--border); color: var(--text-muted);"></p>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // ============================================================
-        // 1. DATA BÁSNÍ A PŘESNÉ MAPOVÁNÍ AUDIO SOUBORŮ
-        // ============================================================
-        const poems = [
-            {
-                id: 'maminka',
-                filterLabel: 'Maminka',
-                title: 'Pro maminku',
-                versions: [
-                    { label: 'Verze 1', file: 'maminka.mp3' },
-                    { label: 'Verze 2', file: 'maminka_2.mp3' }
-                ],
-                text: `Potemnělá ulička, všude samý strach,
+  <!-- Jednoduchý toast místo alert() -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" style="background: var(--bg-card-hover); border: 1px solid var(--accent); color: var(--text);"></div>
+
+  <audio id="audioElement" preload="metadata"></audio>
+
+  <script>
+    // Data básní přesně podle zadání
+    const POEMS = [
+      {
+        id: 'maminka',
+        title: 'Pro maminku',
+        audioBase: 'maminka',
+        initialCount: 2,
+        text: `Potemnělá ulička, všude samý strach,
 krev tuhne v žilách, slyšíš padat prach,
 jak běsnící zvíře žene se vpřed,
 kolem jak kdyby zastavil se svět.
@@ -516,24 +399,20 @@ Dnes však nemusíš celá dokonalá být,
 pojď si s námi jen dokonalý večer užít,
 veselé Vánoce a nechť všechny prodavačky vědí,
 že ty nepřestaneš, dokud se Štváni nenajedí.`
-            },
-            {
-                id: 'babicka',
-                filterLabel: 'Babička',
-                title: 'Pro babičku',
-                versions: [
-                    { label: 'Verze 1', file: 'babicka.mp3' },
-                    { label: 'Verze 2', file: 'babicka_2.mp3' },
-                    { label: 'Verze 3', file: 'babicka_3.mp3' }
-                ],
-                text: `Déšť se snáší kolem nás,
-na lících nás pálí mráz,
-městem jede vnouček,
-však co se mihne obrazem jeho obrouček,
-není to však malý klouček.
-Je to malá babička
-a něco jí zakrývá její červenající líčka,
-mezi nemocné se vydala statečně
+      },
+      {
+        id: 'babicka',
+        title: 'Pro babičku',
+        audioBase: 'babicka',
+        initialCount: 3,
+        text: `Déšť se snáší kolem nás,
+na lících nás pálí mráz.
+Městem jede vnouček,
+však což se mihne obrazem jeho obrouček?
+Není to však malý klouček,
+je to malá babička,
+a něco jí zakrývá její červenající líčka.
+Mezi nemocné se vydala statečně
 a aby se chránila dostatečně,
 má respirátor na tváři,
 došla totiž k lékaři.
@@ -544,18 +423,18 @@ prý moc účinně to nepůsobí.
 Stará skříňka, uvnitř chlad,
 však něco přece jen staré není,
 to nemůžeme tak nechat,
-„Vy neslyšíte to vrnění?“
-Ne každý má tak dobrý sluch.
-„Co když tady bude pak puch?“
-Ne každý má tak dobrý zrak.
-„Co my budeme dělat pak?“
-Ne každý zvládne poznat to hned.
-„A bylo to takhle i před?“
-Však přišla na to hned naše babička,
-stojí za hovno, ta stará lednička.
+vy neslyšíte to vrnění?
+Ne každý má tak dobrý sluch,
+co když tady bude pak puch,
+ne každý má tak dobrý zrak,
+co my budeme dělat pak?
+Ne každý zvládne poznat to hned
+a bylo to takhle i předtím.
+Však přišla na to hned naše babička:
+stojí za hovno ta stará lednička.
 Holt dokonalý člověk a odborník to pozná,
 že tahle lednice, ta je prostě hrozná.
-Dokonalí lidé, ti tvrdý chleba mají,
+Dokonalí lidé ti tvrdý chleba mají,
 každému radu vždycky dají
 a některým lidem dají radši příbory,
 ať mají čím jíst na loupačku brambory.
@@ -563,15 +442,13 @@ Praha, Krumlov, Budějovice,
 to vše jsi stihla v předvánoční čas,
 přeji veselé Vánoce a ať nezlobí lednice,
 ať je v ní vždycky mráz.`
-            },
-            {
-                id: 'deda',
-                filterLabel: 'Děda',
-                title: 'Pro dědu',
-                versions: [
-                    { label: 'Verze 1', file: 'deda.mp3' }
-                ],
-                text: `V domě je ticho, v domě je klid,
+      },
+      {
+        id: 'deda',
+        title: 'Pro dědu',
+        audioBase: 'deda',
+        initialCount: 1,
+        text: `V domě je ticho, v domě je klid,
 člověk se klidu nemůže nabažit,
 za okny nastala ukrutná zima,
 v zatepleném bytečku je však všem prima.
@@ -601,16 +478,13 @@ nemá jen virus maličký,
 virus pro malé holčičky.
 Náš děda, ten totiž zvládne chytit to, co nikdo jiný nemůže,
 je to totiž virus, co napadá jen dokonalé muže.`
-            },
-            {
-                id: 'tatka',
-                filterLabel: 'Taťka',
-                title: 'Pro taťku',
-                versions: [
-                    { label: 'Verze 1', file: 'tatka.mp3' },
-                    { label: 'Verze 2 (s maminkou)', file: 'tatka_2.mp3' }
-                ],
-                text: `Všude samý sníh, led, mráz,
+      },
+      {
+        id: 'tatka',
+        title: 'Pro taťku',
+        audioBase: 'tatka',
+        initialCount: 2,
+        text: `Všude samý sníh, led, mráz,
 to vše by hned skolilo nás,
 pro někoho je to jen další nový den,
 kdy jeho tělo svlaží ledový pramen,
@@ -619,7 +493,7 @@ jak říkám, pro někoho jen další den všední.
 Procházka v ledu s dobrým přítelem,
 pro všechny ostatní s neznámým účelem,
 význam však procházka má hnedka dvojí,
-posílí tělo i mysl tvojí.
+posílí tělo i mysl tvou.
 Někteří možná již vidí to mužné tělo,
 něco by to však ještě chtělo,
 chůze je sice pro tělo dobrá,
@@ -636,16 +510,13 @@ Veselé Vánoce, ledový muži,
 tobě, který každému rád poslouží,
 přeji spoustu naběhaných dálek
 a ať dostaneš nějaký pěkný dárek.`
-            },
-            {
-                id: 'tyna-honza',
-                filterLabel: 'Týna s Honzou',
-                title: 'Pro Týnu s Honzou',
-                versions: [
-                    { label: 'Verze 1', file: 'tyna_honza_1.mp3' },
-                    { label: 'Verze 2', file: 'tyna_honza_2.mp3' }
-                ],
-                text: `Krásné ráno, končí noc,
+      },
+      {
+        id: 'tyna_honza',
+        title: 'Pro Týnu s Honzou',
+        audioBase: 'tyna_honza',
+        initialCount: 2,
+        text: `Krásné ráno, končí noc,
 rudé oči, v nich bezmoc,
 dítě řve, seč plíce stačí,
 rodiče mají blízko k pláči.
@@ -675,16 +546,13 @@ Přeji vám alespoň o Vánocích trochu klidu,
 ať z vás to dítě neudělá invalidu,
 ať z něj vyroste další Krejčí či Němeček
 a hlavně ať je to zdravý, chytrý chlapeček.`
-            },
-            {
-                id: 'eva-michal',
-                filterLabel: 'Eva s Michalem',
-                title: 'Pro Evu s Michalem',
-                versions: [
-                    { label: 'Verze 1', file: 'eva_michal.mp3' },
-                    { label: 'Verze 2', file: 'eva_michal_2.mp3' }
-                ],
-                text: `Poklidná jízda, člověk na křižovatce staví,
+      },
+      {
+        id: 'eva_michal',
+        title: 'Pro Evu s Michalem',
+        audioBase: 'eva_michal',
+        initialCount: 2,
+        text: `Poklidná jízda, člověk na křižovatce staví,
 od COOPu se řítí nějaký blázen nedočkavý,
 však někteří z nás už dávno vědí,
 že není to blázen, kdo na místě řidiče sedí.
@@ -713,19 +581,17 @@ bez pořádné procházky ho moc neužije.
 Ještě nedávno u Skuherského studoval
 a tenhle rok již padesátku oslavoval,
 přeji mu tedy alespoň dalších padesát let
-a ať každý den je lepší než ten den před.
+a ať každý den je lepší než ten den předtím.
 Veselé Vánoce i Evině,
 aspoň se připoutej, povinně.`
-            },
-            {
-                id: 'dan',
-                filterLabel: 'Dan',
-                title: 'Pro Dana',
-                footnote: '* kromě toho porazit Dražejov',
-                versions: [
-                    { label: 'Verze 1', file: 'dan.mp3' }
-                ],
-                text: `Strakonice, malé město,
+      },
+      {
+        id: 'dan',
+        title: 'Pro Dana',
+        audioBase: 'dan',
+        initialCount: 1,
+        footnote: '* kromě toho porazit Dražejov',
+        text: `Strakonice, malé město,
 jen těžko zde člověk najde místo,
 proto se musí občas vzdálit,
 aby mohl ty těžký prachy sbalit.
@@ -755,613 +621,503 @@ až půjdeš jako další dokonalý účetní naší rodiny
 pracovat na dlouhé hodiny.
 Veselé Vánoce a splň si, co chceš,
 když budeš chtít, tak všechno dokážeš. *`
-            }
-        ];
+      }
+    ];
 
-        // Plochý playlist všech skladeb pro Přehrát vše a předchozí/další
-        const playlist = [];
-        poems.forEach(p => {
-            p.versions.forEach((v, idx) => {
-                playlist.push({
-                    poemId: p.id,
-                    versionIdx: idx,
-                    title: p.title,
-                    label: v.label,
-                    file: v.file
-                });
-            });
+    // Sestavení výchozích stop pro každou báseň (pouze v kořenové složce)
+    POEMS.forEach(poem => {
+      poem.tracks = [];
+      for (let i = 1; i <= poem.initialCount; i++) {
+        if (poem.audioBase === 'tyna_honza') {
+          poem.tracks.push(`${poem.audioBase}_${i}.mp3`);
+        } else {
+          poem.tracks.push(i === 1 ? `${poem.audioBase}.mp3` : `${poem.audioBase}_${i}.mp3`);
+        }
+      }
+      poem.selectedVersion = 0;
+    });
+
+    // Stav aplikace
+    const state = {
+      activeFilter: 'Vše',
+      searchQuery: '',
+      currentPoemId: null,
+      currentTrackIndex: 0,
+      isPlaying: false,
+      modalPoemId: null,
+      modalFontSize: 1.08,
+      snowEnabled: true
+    };
+
+    const audio = document.getElementById('audioElement');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.style.opacity = '0';
+      }, 2600);
+    }
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // Automatická detekce dalších MP3 verzí na pozadí (jmeno_2.mp3, jmeno_3.mp3, ...)
+    async function checkFileExists(url) {
+      if (window.location.protocol === 'file:') return false;
+      try {
+        const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function discoverExtraTracks() {
+      if (window.location.protocol === 'file:') return;
+      let changed = false;
+
+      await Promise.all(POEMS.map(async poem => {
+        // Pro ostatní básně zkusíme volitelně i {audioBase}_1.mp3, pokud by byl přidán
+        if (poem.audioBase !== 'tyna_honza') {
+          const altOne = `${poem.audioBase}_1.mp3`;
+          if (!poem.tracks.includes(altOne) && await checkFileExists(altOne)) {
+            poem.tracks.push(altOne);
+            changed = true;
+          }
+        }
+
+        // Neomezené hledání vyšších čísel dokud existují
+        let num = poem.initialCount + 1;
+        while (num <= 200) {
+          const candidate = `${poem.audioBase}_${num}.mp3`;
+          if (poem.tracks.includes(candidate)) {
+            num++;
+            continue;
+          }
+          const exists = await checkFileExists(candidate);
+          if (exists) {
+            poem.tracks.push(candidate);
+            changed = true;
+            num++;
+          } else {
+            break;
+          }
+        }
+      }));
+
+      if (changed) {
+        renderGrid();
+      }
+    }
+
+    // Vykreslení filtrů
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      const items = ['Vše', ...POEMS.map(p => p.title)];
+      bar.innerHTML = items.map(label => {
+        const active = state.activeFilter === label;
+        return `
+          <button
+            type="button"
+            class="filter-chip ${active ? 'active' : ''} px-3.5 py-1.5 rounded-full text-sm cursor-pointer"
+            data-filter="${label}"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderGrid();
         });
+      });
+    }
 
-        // Stav aplikace
-        let activeFilter = 'all';
-        const selectedVersions = {};
-        poems.forEach(p => selectedVersions[p.id] = 0);
+    // Filtrování básní
+    function getFilteredPoems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return POEMS.filter(p => {
+        const matchesFilter = state.activeFilter === 'Vše' || p.title === state.activeFilter;
+        const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+    }
 
-        let currentTrackIndex = -1; // index v playlistu
-        let activeModalPoemId = null;
-        let modalFontSize = 18;
-        let toastTimer = null;
-        const missingFiles = new Set();
+    // Vykreslení karet básní
+    function renderGrid() {
+      const grid = document.getElementById('poemsGrid');
+      const empty = document.getElementById('emptyState');
+      const list = getFilteredPoems();
 
-        // DOM prvky
-        const audioEl = document.getElementById('global-audio');
-        const gridEl = document.getElementById('poems-grid');
-        const chipsEl = document.getElementById('filter-chips');
-        const searchEl = document.getElementById('search-input');
-        const emptyEl = document.getElementById('empty-state');
-        const toastEl = document.getElementById('toast');
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
 
-        const miniPlayer = document.getElementById('mini-player');
-        const mpTitle = document.getElementById('mp-title');
-        const mpSubtitle = document.getElementById('mp-subtitle');
-        const mpPlayIcon = document.getElementById('mp-icon-play');
-        const mpPauseIcon = document.getElementById('mp-icon-pause');
-        const mpProgressTrack = document.getElementById('mp-progress-track');
-        const mpProgressFill = document.getElementById('mp-progress-fill');
-        const mpCurrentTime = document.getElementById('mp-current-time');
-        const mpDuration = document.getElementById('mp-duration');
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(poem => {
+        const isCurrentCard = state.currentPoemId === poem.id;
+        const versionsHtml = poem.tracks.map((_, idx) => {
+          const isActive = poem.selectedVersion === idx;
+          return `
+            <button
+              type="button"
+              class="version-pill ${isActive ? 'active' : ''} px-3 py-1 rounded-full text-xs cursor-pointer"
+              onclick="selectVersion('${poem.id}', ${idx})"
+            >
+              Verze ${idx + 1}
+            </button>
+          `;
+        }).join('');
 
-        const modalEl = document.getElementById('reading-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const modalBadge = document.getElementById('modal-badge');
-        const modalPoemText = document.getElementById('modal-poem-text');
-        const modalFootnote = document.getElementById('modal-footnote');
-        const modalVersionTabs = document.getElementById('modal-version-tabs');
-        const modalPlayBtn = document.getElementById('modal-play-btn');
-        const modalAudioError = document.getElementById('modal-audio-error');
+        return `
+          <article class="surface-card rounded-2xl p-5 flex flex-col gap-4 ${isCurrentCard ? 'is-playing' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="font-serif-title text-xl sm:text-2xl font-bold leading-snug">${poem.title}</h2>
+              ${isCurrentCard && state.isPlaying ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0" style="background: var(--gold-soft); color: var(--gold);">Hraje</span>` : ''}
+            </div>
 
-        // ============================================================
-        // 2. POMOCNÉ FUNKCE
-        // ============================================================
-        function versionCountLabel(count) {
-            if (count === 1) return '1 verze';
-            if (count >= 2 && count <= 4) return `${count} verze`;
-            return `${count} verzí`;
-        }
+            <p class="poem-preview text-sm leading-relaxed">${poem.text}</p>
 
-        function formatTime(sec) {
-            if (!sec || isNaN(sec) || !isFinite(sec)) return '0:00';
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60);
-            return `${m}:${s.toString().padStart(2, '0')}`;
-        }
+            <div class="flex flex-wrap gap-1.5" aria-label="Výběr verze">
+              ${versionsHtml}
+            </div>
 
-        function showToast(msg) {
-            toastEl.textContent = msg;
-            toastEl.classList.remove('opacity-0', '-translate-y-2');
-            toastEl.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toastEl.classList.remove('opacity-100', 'translate-y-0');
-                toastEl.classList.add('opacity-0', '-translate-y-2');
-            }, 2200);
-        }
+            <div class="mt-auto pt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="flex-1 min-w-[96px] py-2.5 px-3 rounded-xl text-sm font-semibold text-white cursor-pointer transition hover:opacity-90"
+                style="background: var(--accent);"
+                onclick="playPoem('${poem.id}', ${poem.selectedVersion})"
+              >
+                ${isCurrentCard && state.isPlaying && state.currentTrackIndex === poem.selectedVersion ? 'Pozastavit' : 'Přehrát'}
+              </button>
+              <button
+                type="button"
+                class="control-pill flex-1 min-w-[82px] py-2.5 px-3 rounded-xl text-sm font-medium cursor-pointer"
+                onclick="openModal('${poem.id}')"
+              >
+                Číst
+              </button>
+              <button
+                type="button"
+                class="control-pill py-2.5 px-3 rounded-xl text-sm font-medium cursor-pointer"
+                onclick="downloadPoemTxt('${poem.id}')"
+                title="Stáhnout jako .txt"
+              >
+                Stáhnout .txt
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-        function escapeHtml(str) {
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
+    // Výběr verze na kartě
+    window.selectVersion = function(poemId, versionIdx) {
+      const poem = POEMS.find(p => p.id === poemId);
+      if (!poem) return;
+      poem.selectedVersion = versionIdx;
+      renderGrid();
+    };
 
-        // ============================================================
-        // 3. FILTRY A VYKRESLENÍ KARET
-        // ============================================================
-        function renderChips() {
-            const items = [{ id: 'all', label: 'Vše' }, ...poems.map(p => ({ id: p.id, label: p.filterLabel }))];
-            chipsEl.innerHTML = items.map(item => {
-                const isActive = activeFilter === item.id;
-                const style = isActive
-                    ? 'background: var(--accent-gold); color: var(--accent-gold-text); border-color: var(--accent-gold);'
-                    : 'background: var(--surface-pill); color: var(--text-secondary); border-color: var(--border-subtle);';
-                return `<button type="button" data-filter="${item.id}" class="shrink-0 text-xs font-medium px-3.5 py-1.5 rounded-full border transition" style="${style}">${escapeHtml(item.label)}</button>`;
-            }).join('');
+    // Přehrání konkrétní básně a verze
+    window.playPoem = function(poemId, trackIdx) {
+      const poem = POEMS.find(p => p.id === poemId);
+      if (!poem) return;
 
-            chipsEl.querySelectorAll('button').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    activeFilter = btn.getAttribute('data-filter');
-                    renderChips();
-                    renderGrid();
-                });
-            });
-        }
+      if (state.currentPoemId === poemId && state.currentTrackIndex === trackIdx) {
+        togglePlayPause();
+        return;
+      }
 
-        function renderGrid() {
-            const q = searchEl.value.trim().toLowerCase();
-            const currentTrack = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
+      poem.selectedVersion = trackIdx;
+      state.currentPoemId = poemId;
+      state.currentTrackIndex = trackIdx;
 
-            const filtered = poems.filter(p => {
-                if (activeFilter !== 'all' && p.id !== activeFilter) return false;
-                if (!q) return true;
-                return [p.title, p.filterLabel, p.text, p.footnote || ''].join(' ').toLowerCase().includes(q);
-            });
-
-            if (filtered.length === 0) {
-                gridEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                return;
-            }
-
-            emptyEl.classList.add('hidden');
-            gridEl.innerHTML = filtered.map(poem => {
-                const vIdx = selectedVersions[poem.id] || 0;
-                const currentVer = poem.versions[vIdx];
-                const isThisPlaying = currentTrack && currentTrack.poemId === poem.id && currentTrack.versionIdx === vIdx && !audioEl.paused;
-                const isThisLoaded = currentTrack && currentTrack.poemId === poem.id;
-                const previewLines = poem.text.split('\n').slice(0, 3).map(escapeHtml).join('<br>');
-                const fileMissing = missingFiles.has(currentVer.file);
-
-                return `
-                <article class="poem-card ${isThisLoaded ? 'is-playing' : ''} rounded-2xl p-5 sm:p-6 flex flex-col">
-                    <!-- Hlavička karty -->
-                    <div class="flex items-start justify-between gap-2 mb-3">
-                        <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight">${escapeHtml(poem.title)}</h2>
-                        <span class="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full"
-                              style="background: var(--accent-berry-soft); color: var(--accent-berry);">
-                            ${versionCountLabel(poem.versions.length)}
-                        </span>
-                    </div>
-
-                    <!-- Náhled prvních řádků -->
-                    <p class="font-serif text-sm leading-relaxed mb-4 opacity-80 italic flex-1" style="color: var(--text-secondary);">
-                        ${previewLines}…
-                    </p>
-
-                    <!-- Přepínač audio verzí -->
-                    <div class="pt-3 mb-4" style="border-top: 1px solid var(--border-subtle);">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                ${poem.versions.map((v, idx) => {
-                                    const active = idx === vIdx;
-                                    const st = active
-                                        ? 'background: var(--accent-gold); color: var(--accent-gold-text); border-color: var(--accent-gold);'
-                                        : 'background: var(--surface-pill); color: var(--text-secondary); border-color: var(--border-subtle);';
-                                    return `<button type="button" onclick="selectCardVersion('${poem.id}', ${idx})" class="text-[11px] font-medium px-2.5 py-1 rounded-full border transition" style="${st}">${escapeHtml(v.label)}</button>`;
-                                }).join('')}
-                            </div>
-
-                            <button
-                                type="button"
-                                onclick="playPoemVersion('${poem.id}', ${vIdx})"
-                                class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3 py-1.5 transition hover:opacity-90"
-                                style="background: var(--accent-gold); color: var(--accent-gold-text);"
-                            >
-                                ${isThisPlaying
-                                    ? `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><span>Pozastavit</span>`
-                                    : `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Přehrát</span>`
-                                }
-                            </button>
-                        </div>
-
-                        ${fileMissing ? `
-                            <p class="text-[11px] italic" style="color: var(--accent-berry);">
-                                Soubor ${escapeHtml(currentVer.file)} nebyl nalezen (přehraje se po nahrání na GitHub Pages).
-                            </p>
-                        ` : ''}
-                    </div>
-
-                    <!-- Akční tlačítka -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button
-                            type="button"
-                            onclick="openModal('${poem.id}')"
-                            class="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-3.5 py-2 transition flex-1 justify-center"
-                            style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-primary);"
-                        >
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                            </svg>
-                            Číst báseň
-                        </button>
-
-                        <button
-                            type="button"
-                            onclick="downloadTxt('${poem.id}')"
-                            class="inline-flex items-center gap-1 text-xs font-medium rounded-full px-3 py-2 transition"
-                            style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-secondary);"
-                            title="Stáhnout text (.txt)"
-                        >
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
-                            </svg>
-                            <span>.txt</span>
-                        </button>
-
-                        <a
-                            href="${escapeHtml(currentVer.file)}"
-                            download
-                            class="inline-flex items-center gap-1 text-xs font-medium rounded-full px-3 py-2 transition"
-                            style="background: var(--surface-pill); border: 1px solid var(--border-subtle); color: var(--text-secondary);"
-                            title="Stáhnout vybrané MP3"
-                        >
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-                            </svg>
-                            <span>MP3</span>
-                        </a>
-                    </div>
-                </article>`;
-            }).join('');
-        }
-
-        function selectCardVersion(poemId, vIdx) {
-            selectedVersions[poemId] = vIdx;
-            renderGrid();
-            if (activeModalPoemId === poemId) {
-                renderModalVersionTabs();
-            }
-        }
-
-        function resetFilters() {
-            activeFilter = 'all';
-            searchEl.value = '';
-            renderChips();
-            renderGrid();
-        }
-
-        searchEl.addEventListener('input', renderGrid);
-
-        // ============================================================
-        // 4. AUDIO PŘEHRÁVAČ A MINI-PLAYER
-        // ============================================================
-        function findPlaylistIndex(poemId, vIdx) {
-            return playlist.findIndex(t => t.poemId === poemId && t.versionIdx === vIdx);
-        }
-
-        function loadAndPlayIndex(index) {
-            if (index < 0 || index >= playlist.length) return;
-            const track = playlist[index];
-            const isSame = currentTrackIndex === index;
-
-            if (isSame) {
-                togglePlayPause();
-                return;
-            }
-
-            currentTrackIndex = index;
-            selectedVersions[track.poemId] = track.versionIdx;
-
-            mpTitle.textContent = track.title;
-            mpSubtitle.textContent = track.label;
-            mpProgressFill.style.width = '0%';
-            mpCurrentTime.textContent = '0:00';
-            mpDuration.textContent = '0:00';
-            miniPlayer.classList.add('visible');
-
-            audioEl.src = track.file;
-            audioEl.load();
-            audioEl.play().catch(() => {
-                // Pokud soubor lokálně neexistuje nebo prohlížeč zablokoval autoplay
-                missingFiles.add(track.file);
-                updatePlayIcons();
-                renderGrid();
-                if (activeModalPoemId === track.poemId) {
-                    modalAudioError.classList.remove('hidden');
-                }
-            });
-
-            updatePlayIcons();
-            renderGrid();
-            if (activeModalPoemId === track.poemId) {
-                renderModalVersionTabs();
-            }
-        }
-
-        function playPoemVersion(poemId, vIdx) {
-            const idx = findPlaylistIndex(poemId, vIdx);
-            if (idx >= 0) loadAndPlayIndex(idx);
-        }
-
-        function togglePlayPause() {
-            if (currentTrackIndex < 0) return;
-            if (audioEl.paused) {
-                audioEl.play().catch(() => {});
-            } else {
-                audioEl.pause();
-            }
-        }
-
-        function playPrevTrack() {
-            if (playlist.length === 0) return;
-            const next = currentTrackIndex <= 0 ? playlist.length - 1 : currentTrackIndex - 1;
-            loadAndPlayIndex(next);
-        }
-
-        function playNextTrack() {
-            if (playlist.length === 0) return;
-            const next = (currentTrackIndex + 1) % playlist.length;
-            loadAndPlayIndex(next);
-        }
-
-        function closeMiniPlayer() {
-            audioEl.pause();
-            currentTrackIndex = -1;
-            miniPlayer.classList.remove('visible');
-            renderGrid();
-            updateModalPlayButton();
-        }
-
-        function updatePlayIcons() {
-            const playing = !audioEl.paused && currentTrackIndex >= 0;
-            mpPlayIcon.classList.toggle('hidden', playing);
-            mpPauseIcon.classList.toggle('hidden', !playing);
-            updateModalPlayButton();
-        }
-
-        document.getElementById('play-all-btn').addEventListener('click', () => {
-            loadAndPlayIndex(0);
-            showToast('Spuštěn playlist všech skladeb');
+      const src = poem.tracks[trackIdx];
+      audio.src = src;
+      audio.play()
+        .then(() => {
+          state.isPlaying = true;
+          updateMiniPlayer();
+          renderGrid();
+        })
+        .catch(() => {
+          state.isPlaying = false;
+          updateMiniPlayer();
+          renderGrid();
+          showToast(`Soubor ${src} se nepodařilo přehrát.`);
         });
+    };
 
-        audioEl.addEventListener('play', () => {
-            updatePlayIcons();
-            renderGrid();
+    function togglePlayPause() {
+      if (!audio.src) {
+        playPoem(POEMS[0].id, 0);
+        return;
+      }
+      if (audio.paused) {
+        audio.play().catch(() => showToast('Zvukový soubor nebyl nalezen.'));
+      } else {
+        audio.pause();
+      }
+    }
+
+    function playRelative(step) {
+      const playlist = [];
+      POEMS.forEach(p => {
+        p.tracks.forEach((_, idx) => {
+          playlist.push({ poemId: p.id, trackIdx: idx });
         });
+      });
+      if (!playlist.length) return;
 
-        audioEl.addEventListener('pause', () => {
-            updatePlayIcons();
-            renderGrid();
-        });
+      let pos = playlist.findIndex(item => item.poemId === state.currentPoemId && item.trackIdx === state.currentTrackIndex);
+      if (pos === -1) pos = 0;
+      else pos = (pos + step + playlist.length) % playlist.length;
 
-        audioEl.addEventListener('ended', () => {
-            playNextTrack();
-        });
+      const next = playlist[pos];
+      playPoem(next.poemId, next.trackIdx);
+    }
 
-        audioEl.addEventListener('timeupdate', () => {
-            if (!audioEl.duration) return;
-            const pct = (audioEl.currentTime / audioEl.duration) * 100;
-            mpProgressFill.style.width = `${pct}%`;
-            mpCurrentTime.textContent = formatTime(audioEl.currentTime);
-        });
+    function updateMiniPlayer() {
+      const bar = document.getElementById('miniPlayer');
+      const poem = POEMS.find(p => p.id === state.currentPoemId);
+      if (!poem) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      document.getElementById('mpTitle').textContent = poem.title;
+      document.getElementById('mpVersion').textContent = `Verze ${state.currentTrackIndex + 1}`;
+      document.getElementById('mpPlayIcon').classList.toggle('hidden', state.isPlaying);
+      document.getElementById('mpPauseIcon').classList.toggle('hidden', !state.isPlaying);
+    }
 
-        audioEl.addEventListener('loadedmetadata', () => {
-            mpDuration.textContent = formatTime(audioEl.duration);
-            if (currentTrackIndex >= 0) {
-                missingFiles.delete(playlist[currentTrackIndex].file);
-                if (activeModalPoemId === playlist[currentTrackIndex].poemId) {
-                    modalAudioError.classList.add('hidden');
-                }
-                renderGrid();
-            }
-        });
+    // Události audio přehrávače
+    audio.addEventListener('play', () => {
+      state.isPlaying = true;
+      updateMiniPlayer();
+      renderGrid();
+    });
 
-        audioEl.addEventListener('error', () => {
-            if (currentTrackIndex >= 0) {
-                const track = playlist[currentTrackIndex];
-                missingFiles.add(track.file);
-                showToast(`Soubor ${track.file} zatím není nahraný`);
-                renderGrid();
-                if (activeModalPoemId === track.poemId) {
-                    modalAudioError.classList.remove('hidden');
-                }
-            }
-            updatePlayIcons();
-        });
+    audio.addEventListener('pause', () => {
+      state.isPlaying = false;
+      updateMiniPlayer();
+      renderGrid();
+    });
 
-        mpProgressTrack.addEventListener('click', (e) => {
-            if (!audioEl.duration) return;
-            const rect = mpProgressTrack.getBoundingClientRect();
-            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-            audioEl.currentTime = ratio * audioEl.duration;
-        });
+    audio.addEventListener('timeupdate', () => {
+      const current = audio.currentTime || 0;
+      const duration = audio.duration || 0;
+      document.getElementById('mpCurrentTime').textContent = formatTime(current);
+      document.getElementById('mpDuration').textContent = formatTime(duration);
+      const pct = duration > 0 ? (current / duration) * 100 : 0;
+      document.getElementById('progressSlider').value = pct;
+    });
 
-        // ============================================================
-        // 5. READING MODAL
-        // ============================================================
-        function openModal(poemId) {
-            const poem = poems.find(p => p.id === poemId);
-            if (!poem) return;
-            activeModalPoemId = poemId;
+    audio.addEventListener('ended', () => {
+      playRelative(1);
+    });
 
-            modalTitle.textContent = poem.title;
-            modalBadge.textContent = versionCountLabel(poem.versions.length);
-            modalPoemText.textContent = poem.text;
-            modalPoemText.style.fontSize = `${modalFontSize}px`;
+    audio.addEventListener('error', () => {
+      state.isPlaying = false;
+      updateMiniPlayer();
+      renderGrid();
+    });
 
-            if (poem.footnote) {
-                modalFootnote.textContent = poem.footnote;
-                modalFootnote.classList.remove('hidden');
-            } else {
-                modalFootnote.classList.add('hidden');
-            }
+    document.getElementById('progressSlider').addEventListener('input', e => {
+      if (audio.duration > 0) {
+        audio.currentTime = (parseFloat(e.target.value) / 100) * audio.duration;
+      }
+    });
 
-            renderModalVersionTabs();
-            modalEl.classList.remove('hidden');
-            modalEl.classList.add('flex');
-            document.body.style.overflow = 'hidden';
+    document.getElementById('volumeSlider').addEventListener('input', e => {
+      audio.volume = parseFloat(e.target.value);
+    });
+    audio.volume = 0.9;
+
+    document.getElementById('mpPlayPauseBtn').addEventListener('click', togglePlayPause);
+    document.getElementById('mpPrevBtn').addEventListener('click', () => playRelative(-1));
+    document.getElementById('mpNextBtn').addEventListener('click', () => playRelative(1));
+    document.getElementById('mpReadBtn').addEventListener('click', () => {
+      if (state.currentPoemId) openModal(state.currentPoemId);
+    });
+    document.getElementById('playAllBtn').addEventListener('click', () => {
+      playPoem(POEMS[0].id, 0);
+    });
+
+    // Stažení básně jako .txt
+    window.downloadPoemTxt = function(poemId) {
+      const poem = POEMS.find(p => p.id === poemId);
+      if (!poem) return;
+      const content = `${poem.title}\n\n${poem.text}${poem.footnote ? `\n\n${poem.footnote}` : ''}\n`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${poem.id}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Staženo: ${poem.id}.txt`);
+    };
+
+    // Modální okno pro čtení
+    window.openModal = function(poemId) {
+      const poem = POEMS.find(p => p.id === poemId);
+      if (!poem) return;
+      state.modalPoemId = poemId;
+      document.getElementById('modalTitle').textContent = poem.title;
+      document.getElementById('modalPoemText').textContent = poem.text;
+      const fn = document.getElementById('modalFootnote');
+      if (poem.footnote) {
+        fn.textContent = poem.footnote;
+        fn.classList.remove('hidden');
+      } else {
+        fn.classList.add('hidden');
+      }
+      const modal = document.getElementById('readModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeModal() {
+      const modal = document.getElementById('readModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('readModal').addEventListener('click', e => {
+      if (e.target.id === 'readModal') closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.getElementById('fontMinusBtn').addEventListener('click', () => {
+      state.modalFontSize = Math.max(0.88, state.modalFontSize - 0.1);
+      document.getElementById('modalPoemText').style.fontSize = `${state.modalFontSize.toFixed(2)}rem`;
+    });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => {
+      state.modalFontSize = Math.min(1.6, state.modalFontSize + 0.1);
+      document.getElementById('modalPoemText').style.fontSize = `${state.modalFontSize.toFixed(2)}rem`;
+    });
+    document.getElementById('modalPrintBtn').addEventListener('click', () => window.print());
+    document.getElementById('modalDownloadBtn').addEventListener('click', () => {
+      if (state.modalPoemId) downloadPoemTxt(state.modalPoemId);
+    });
+
+    // Vyhledávání
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    // Přepínač tmavého / světlého režimu s uložením do localStorage
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const isLight = theme === 'light';
+      document.getElementById('themeIcon').textContent = isLight ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isLight ? 'Tmavý režim' : 'Světlý režim';
+    }
+
+    const savedTheme = localStorage.getItem('christmas_theme') || 'dark';
+    applyTheme(savedTheme);
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('christmas_theme', next);
+      applyTheme(next);
+    });
+
+    // Padající sníh (canvas)
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let animFrame = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createFlakes() {
+      const count = Math.min(85, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        speed: Math.random() * 0.7 + 0.25,
+        drift: (Math.random() - 0.5) * 0.45,
+        alpha: Math.random() * 0.45 + 0.2
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!state.snowEnabled) return;
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      flakes.forEach(f => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? `rgba(115, 65, 224, ${f.alpha * 0.45})` : `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+        if (f.y > canvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
         }
+        if (f.x > canvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = canvas.width + 5;
+      });
+      animFrame = requestAnimationFrame(drawSnow);
+    }
 
-        function closeModal() {
-            modalEl.classList.add('hidden');
-            modalEl.classList.remove('flex');
-            document.body.style.overflow = '';
-            activeModalPoemId = null;
-        }
+    document.getElementById('snowToggleBtn').addEventListener('click', () => {
+      state.snowEnabled = !state.snowEnabled;
+      document.getElementById('snowLabel').textContent = state.snowEnabled ? 'Sníh' : 'Sníh vyp.';
+      if (state.snowEnabled) {
+        drawSnow();
+      } else {
+        cancelAnimationFrame(animFrame);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    });
 
-        function renderModalVersionTabs() {
-            const poem = poems.find(p => p.id === activeModalPoemId);
-            if (!poem) return;
-            const vIdx = selectedVersions[poem.id] || 0;
-            const ver = poem.versions[vIdx];
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createFlakes();
+    });
 
-            modalVersionTabs.innerHTML = poem.versions.map((v, idx) => {
-                const active = idx === vIdx;
-                const st = active
-                    ? 'background: var(--accent-gold); color: var(--accent-gold-text); border-color: var(--accent-gold);'
-                    : 'background: var(--surface-pill); color: var(--text-secondary); border-color: var(--border-subtle);';
-                return `<button type="button" onclick="selectCardVersion('${poem.id}', ${idx})" class="text-xs font-medium px-3 py-1 rounded-full border transition" style="${st}">${escapeHtml(v.label)}</button>`;
-            }).join('');
-
-            modalAudioError.classList.toggle('hidden', !missingFiles.has(ver.file));
-            updateModalPlayButton();
-        }
-
-        function updateModalPlayButton() {
-            if (!activeModalPoemId) return;
-            const vIdx = selectedVersions[activeModalPoemId] || 0;
-            const currentTrack = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
-            const isPlaying = currentTrack && currentTrack.poemId === activeModalPoemId && currentTrack.versionIdx === vIdx && !audioEl.paused;
-
-            modalPlayBtn.innerHTML = isPlaying
-                ? `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><span>Pozastavit</span>`
-                : `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Přehrát</span>`;
-        }
-
-        modalPlayBtn.addEventListener('click', () => {
-            if (!activeModalPoemId) return;
-            const vIdx = selectedVersions[activeModalPoemId] || 0;
-            playPoemVersion(activeModalPoemId, vIdx);
-        });
-
-        function adjustFontSize(delta) {
-            modalFontSize = Math.max(14, Math.min(28, modalFontSize + delta * 2));
-            modalPoemText.style.fontSize = `${modalFontSize}px`;
-        }
-
-        document.getElementById('modal-backdrop').addEventListener('click', closeModal);
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && activeModalPoemId) closeModal();
-        });
-
-        // ============================================================
-        // 6. KOPÍROVÁNÍ A STAŽENÍ TEXTU (.txt)
-        // ============================================================
-        function getFullText(poem) {
-            let content = `${poem.title}\n\n${poem.text}`;
-            if (poem.footnote) content += `\n\n${poem.footnote}`;
-            return content;
-        }
-
-        function copyActiveModalPoem() {
-            const poem = poems.find(p => p.id === activeModalPoemId);
-            if (!poem) return;
-            const ta = document.createElement('textarea');
-            ta.value = getFullText(poem);
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.top = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('Text zkopírován do schránky');
-            } catch {
-                showToast('Kopírování se nepodařilo');
-            } finally {
-                document.body.removeChild(ta);
-            }
-        }
-
-        function downloadTxt(poemId) {
-            const poem = poems.find(p => p.id === poemId);
-            if (!poem) return;
-            const blob = new Blob([getFullText(poem)], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${poem.id}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 100);
-            showToast(`Stahování: ${poem.id}.txt`);
-        }
-
-        function downloadActiveModalTxt() {
-            if (activeModalPoemId) downloadTxt(activeModalPoemId);
-        }
-
-        // ============================================================
-        // 7. TÉMA (NOČNÍ / SVĚTLÝ) A SNĚŽENÍ
-        // ============================================================
-        const themeBtn = document.getElementById('toggle-theme');
-        const themeLabel = document.getElementById('theme-label');
-        const iconMoon = document.getElementById('theme-icon-moon');
-        const iconSun = document.getElementById('theme-icon-sun');
-
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            const isLight = theme === 'light';
-            themeLabel.textContent = isLight ? 'Světlý' : 'Noční';
-            iconMoon.classList.toggle('hidden', isLight);
-            iconSun.classList.toggle('hidden', !isLight);
-        }
-
-        themeBtn.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme');
-            applyTheme(current === 'dark' ? 'light' : 'dark');
-        });
-
-        // Canvas sněžení
-        const snowCanvas = document.getElementById('snow-canvas');
-        const snowCtx = snowCanvas.getContext('2d');
-        const toggleSnowBtn = document.getElementById('toggle-snow');
-        const snowLabel = document.getElementById('snow-label');
-        let snowEnabled = true;
-        let flakes = [];
-        let snowRaf = null;
-
-        function resizeSnow() {
-            snowCanvas.width = window.innerWidth;
-            snowCanvas.height = window.innerHeight;
-        }
-
-        function initFlakes() {
-            const count = Math.min(48, Math.floor(window.innerWidth / 26));
-            flakes = Array.from({ length: count }, () => ({
-                x: Math.random() * snowCanvas.width,
-                y: Math.random() * snowCanvas.height,
-                r: Math.random() * 1.9 + 0.6,
-                d: Math.random() * 0.45 + 0.2,
-                vx: (Math.random() - 0.5) * 0.35
-            }));
-        }
-
-        function drawSnow() {
-            if (!snowEnabled) return;
-            const color = getComputedStyle(document.documentElement).getPropertyValue('--snow-color').trim();
-            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-            snowCtx.fillStyle = color;
-
-            for (const f of flakes) {
-                snowCtx.beginPath();
-                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                snowCtx.fill();
-
-                f.y += f.d;
-                f.x += f.vx;
-                if (f.y > snowCanvas.height + 5) {
-                    f.y = -5;
-                    f.x = Math.random() * snowCanvas.width;
-                }
-                if (f.x > snowCanvas.width + 5) f.x = -5;
-                if (f.x < -5) f.x = snowCanvas.width + 5;
-            }
-            snowRaf = requestAnimationFrame(drawSnow);
-        }
-
-        toggleSnowBtn.addEventListener('click', () => {
-            snowEnabled = !snowEnabled;
-            snowLabel.textContent = snowEnabled ? 'Sníh: zapnuto' : 'Sníh: vypnuto';
-            snowCanvas.style.opacity = snowEnabled ? '1' : '0';
-            if (snowEnabled) {
-                drawSnow();
-            } else if (snowRaf) {
-                cancelAnimationFrame(snowRaf);
-                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            resizeSnow();
-            initFlakes();
-        });
-
-        // Start aplikace
-        window.onload = function () {
-            renderChips();
-            renderGrid();
-            resizeSnow();
-            initFlakes();
-            drawSnow();
-        };
-    </script>
+    window.onload = function() {
+      resizeCanvas();
+      createFlakes();
+      renderFilters();
+      renderGrid();
+      drawSnow();
+      discoverExtraTracks();
+    };
+  </script>
 </body>
 </html>
